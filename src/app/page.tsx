@@ -53,7 +53,7 @@ export default function IntelligencePage() {
         icon={Brain}
       />
 
-      <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3">
         <StatCard label="Trips Archived" value={trips.length} icon={Ship} />
         <StatCard
           label="Intelligence Assets"
@@ -72,35 +72,32 @@ export default function IntelligencePage() {
         />
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-6">
-          <div className="rounded-xl border border-navy-800 bg-navy-900/40 p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="space-y-5">
+        <div className="card p-4">
+            <div className="mb-4 space-y-3">
               <h2 className="text-lg font-semibold text-white">
                 Regional Intelligence
               </h2>
-              <div className="flex items-center gap-3">
-                <select
-                  value={selectedRegion}
-                  onChange={(e) => setSelectedRegion(e.target.value)}
-                  className="rounded-lg border border-navy-700 bg-navy-900 px-3 py-2 text-sm text-white focus:border-gold-500 focus:outline-none"
-                >
-                  {regions.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
-                <label className="flex items-center gap-2 text-sm text-navy-300">
-                  <input
-                    type="checkbox"
-                    checked={fiveStarOnly}
-                    onChange={(e) => setFiveStarOnly(e.target.checked)}
-                    className="rounded border-navy-600 bg-navy-800 text-gold-500 focus:ring-gold-500"
-                  />
-                  5-star only
-                </label>
-              </div>
+              <select
+                value={selectedRegion}
+                onChange={(e) => setSelectedRegion(e.target.value)}
+                className="input-field"
+              >
+                {regions.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+              <label className="flex items-center gap-2 text-sm text-navy-300">
+                <input
+                  type="checkbox"
+                  checked={fiveStarOnly}
+                  onChange={(e) => setFiveStarOnly(e.target.checked)}
+                  className="h-5 w-5 rounded border-navy-600 bg-navy-800 text-gold-500"
+                />
+                5-star only
+              </label>
             </div>
 
             {regionExperiences.length === 0 ? (
@@ -169,21 +166,21 @@ export default function IntelligencePage() {
           </div>
 
           {captainPicks.length > 0 && (
-            <div className="rounded-xl border border-gold-500/20 bg-gold-500/5 p-6">
+            <div className="card border-gold-500/20 bg-gold-500/5 p-4">
               <div className="mb-4 flex items-center gap-2">
                 <Crown className="h-5 w-5 text-gold-500" />
                 <h2 className="text-lg font-semibold text-white">
                   Captain&apos;s Recommendations
                 </h2>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-2">
                 {captainPicks.map((exp) => (
                   <Link
                     key={exp.id}
                     href={`/experiences?id=${exp.id}`}
-                    className="rounded-lg border border-gold-500/20 bg-navy-950/50 p-4 hover:border-gold-500/40 transition-colors"
+                    className="block rounded-xl border border-gold-500/20 bg-navy-950/50 p-4 active:border-gold-500/40"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-medium text-white">{exp.name}</span>
                       <CategoryBadge category={exp.category} />
                     </div>
@@ -193,10 +190,8 @@ export default function IntelligencePage() {
               </div>
             </div>
           )}
-        </div>
 
-        <div className="space-y-6">
-          <div className="rounded-xl border border-navy-800 bg-navy-900/40 p-6">
+        <div className="card p-4">
             <div className="mb-4 flex items-center gap-2">
               <Shield className="h-5 w-5 text-gold-500" />
               <h2 className="text-lg font-semibold text-white">
@@ -231,10 +226,10 @@ export default function IntelligencePage() {
             )}
           </div>
 
-          <div className="rounded-xl border border-navy-800 bg-navy-900/40 p-6">
-            <h2 className="mb-4 text-lg font-semibold text-white">
-              System Status
-            </h2>
+        <div className="card p-4">
+          <h2 className="mb-4 text-lg font-semibold text-white">
+            System Status
+          </h2>
             <div className="space-y-2 text-sm">
               <StatusRow label="Relational links" ok />
               <StatusRow label="Rating engine" ok />
@@ -242,7 +237,6 @@ export default function IntelligencePage() {
               <StatusRow label="Document metadata" ok />
               <StatusRow label="Multi-user access" ok />
             </div>
-          </div>
         </div>
       </div>
     </div>

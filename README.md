@@ -1,6 +1,6 @@
 # ASANI Intelligence — Private Trip Memory & Destination Intelligence System
 
-A production-grade MVP demo for a private yacht intelligence platform. Built to demonstrate the full spec for client review.
+A production-grade **mobile-first** MVP demo for a private yacht intelligence platform. Built to demonstrate the full spec for client review — optimized for phone use (like Glide).
 
 ## What This Is
 
@@ -19,7 +19,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000) — best viewed on mobile or narrow browser window.
+
+**Add to Home Screen:** On iPhone/Android, use browser menu → "Add to Home Screen" for full-screen app experience (PWA).
 
 ## Deploy to Netlify
 

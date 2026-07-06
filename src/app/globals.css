@@ -7,38 +7,57 @@
     @apply border-navy-800;
   }
 
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  html {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-navy-950;
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
   }
 
-  ::-webkit-scrollbar-thumb {
-    @apply bg-navy-700 rounded-full;
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-navy-600;
+  .pb-nav-safe {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-medium text-navy-950 hover:bg-gold-400 transition-colors disabled:opacity-50;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-medium text-navy-950 active:bg-gold-400 transition-colors disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-lg border border-navy-700 bg-navy-900 px-4 py-2 text-sm font-medium text-navy-200 hover:border-navy-600 hover:text-white transition-colors;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-navy-700 bg-navy-900 px-4 py-2.5 text-sm font-medium text-navy-200 active:bg-navy-800 transition-colors;
   }
 
   .input-field {
-    @apply w-full rounded-lg border border-navy-700 bg-navy-900 px-3 py-2 text-sm text-white placeholder:text-navy-500 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500;
+    @apply w-full rounded-xl border border-navy-700 bg-navy-900 px-3 py-3 text-base text-white placeholder:text-navy-500 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500;
   }
 
   .card {
     @apply rounded-xl border border-navy-800 bg-navy-900/40;
   }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
 }

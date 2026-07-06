@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/lib/store";
-import { Sidebar } from "@/components/Layout";
+import { MobileShell } from "@/components/Layout";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const playfair = Playfair_Display({
@@ -11,9 +11,28 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "ASANI Intelligence — Private Trip Memory System",
+  title: "ASANI Intelligence",
   description:
     "Private yacht intelligence system for trip memory, destination ratings, and planning.",
+  applicationName: "ASANI Intelligence",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "ASANI",
+  },
+  formatDetection: {
+    telephone: false,
+  },
+  manifest: "/manifest.json",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
+  themeColor: "#0a1929",
 };
 
 export default function RootLayout({
@@ -25,10 +44,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased bg-navy-950 text-white">
         <AppProvider>
-          <div className="flex min-h-screen">
-            <Sidebar />
-            <main className="flex-1 overflow-auto p-8">{children}</main>
-          </div>
+          <MobileShell>{children}</MobileShell>
         </AppProvider>
       </body>
     </html>
