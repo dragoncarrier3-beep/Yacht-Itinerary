@@ -21,6 +21,23 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
+## Deploy to Netlify
+
+### Option A — Drag & drop (fastest, no Git)
+
+1. Run `npm run build`
+2. Go to [app.netlify.com/drop](https://app.netlify.com/drop)
+3. Drag the `out` folder onto the page
+
+### Option B — Git deploy (recommended)
+
+1. Push this repo to GitHub
+2. [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import from Git**
+3. Netlify auto-reads `netlify.toml` (build: `npm run build`, publish: `out`)
+4. Click **Deploy site**
+
+No environment variables needed.
+
 ## Demo Walkthrough (for client presentation)
 
 ### 1. Switch Users (sidebar bottom)
